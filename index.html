@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LogicForge | Mathematical Reasoning System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Tesseract.js for FOURMIND AI camera/photo math & logic text scanning -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <!-- ==================== AUTHENTICATION SCREEN ==================== -->
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-art">
+      <div class="art-orbit"></div>
+      <div class="art-orbit orbit2"></div>
+      <div class="math-float f1">π</div>
+      <div class="math-float f2">∀</div>
+      <div class="math-float f3">∧</div>
+      <div class="brain">✳</div>
+      <div class="book">▭</div>
+      <h1>Logic<span>Forge</span></h1>
+      <h3>Mathematical Reasoning System</h3>
+      <p>Compute. Learn. Think.</p>
+    </div>
+
+    <div class="auth-wrap">
+      <div class="auth-card">
+        <div class="mini-logo">LF</div>
+        <div class="eyebrow">WELCOME TO LOGICFORGE</div>
+        <h2 id="authTitle">Welcome Back!</h2>
+        <p id="authSubtitle" class="muted">Sign in to continue your journey.</p>
+
+        <!-- Login Form -->
+        <form id="loginForm">
+          <label for="loginUser">Username</label>
+          <input id="loginUser" type="text" placeholder="Enter your username" autocomplete="username" required />
+
+          <label for="loginPass">Password</label>
+          <div class="password-box">
+            <input id="loginPass" type="password" placeholder="Enter your password" autocomplete="current-password" required />
+            <button type="button" class="eye-btn" data-target="loginPass" aria-label="Show or hide password" title="Show / Hide password">👁</button>
+          </div>
+
+          <button type="submit" class="btn primary full">Sign In</button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="registerForm" class="hidden">
+          <label for="regName">Full name</label>
+          <input id="regName" type="text" placeholder="Enter your full name" autocomplete="name" required />
+
+          <label for="regUser">Username</label>
+          <input id="regUser" type="text" placeholder="Choose a username" autocomplete="username" required />
+
+          <label for="regPass">Password</label>
+          <div class="password-box">
+            <input id="regPass" type="password" placeholder="At least 4 characters" autocomplete="new-password" required />
+            <button type="button" class="eye-btn" data-target="regPass" aria-label="Show or hide password" title="Show / Hide password">👁</button>
+          </div>
+
+          <button type="submit" class="btn primary full">Create Account</button>
+        </form>
+
+        <div class="auth-links">
+          <span id="authSwitchText">Don't have an account?</span>
+          <button type="button" id="authSwitch" class="link-btn">Register here</button>
+        </div>
+
+        <div id="authMessage" class="message" role="alert"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== WORKSPACE SHELL ==================== -->
+  <div id="app" class="hidden">
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <aside id="sidebar" class="sidebar">
+      <div class="side-brand">
+        <div class="logo">∑</div>
+        <div>
+          <b>LogicForge</b>
+          <small>MATHEMATICAL REASONING</small>
+        </div>
+        <button id="closeSidebar" class="mobile-close-btn" aria-label="Close menu">✕</button>
+      </div>
+
+      <div class="nav-label">WORKSPACE</div>
+      <nav id="navigation">
+        <a data-page="dashboard"><i>⌂</i> Dashboard</a>
+        <a data-page="numbers"><i>▦</i> Number Systems</a>
+        <a data-page="propositional"><i>∧</i> Propositional Logic</a>
+        <a data-page="predicate"><i>∀</i> Predicate Logic</a>
+        <a data-page="validity"><i>⚖</i> Validity of Argument</a>
+
+        <div class="nav-label sub">LEARNING</div>
+        <a data-page="practice"><i>✎</i> Practice</a>
+        <a data-page="quiz"><i>❑</i> Quiz</a>
+        <a data-page="progress"><i>◫</i> Progress</a>
+        <a data-page="history"><i>◷</i> History</a>
+        <a data-page="about"><i>ⓘ</i> About</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a data-page="profile"><i>◉</i> Profile</a>
+        <a id="logout"><i class="logout-icon">⎋</i> Logout</a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open menu">☰</button>
+          <div>
+            <h2 id="pageTitle">Dashboard</h2>
+            <p id="pageSubtitle" class="muted">Let's explore the world of mathematics and logic.</p>
+          </div>
+        </div>
+
+        <div id="topbarProfileBtn" class="user-pill" title="View or edit profile">
+          <div id="avatar" class="avatar">S</div>
+          <div>
+            <b id="userName">Student</b>
+            <small>Student</small>
+          </div>
+        </div>
+      </header>
+
+      <div id="view"></div>
+
+      <footer>
+        LogicForge • Mathematical Reasoning System
+        <span>Learn through computation</span>
+      </footer>
+    </main>
+
+    <!-- ==================== FOURMIND AI FLOATING WIDGET ==================== -->
+    <button id="fourmindToggle" class="fourmind-fab" type="button" title="Open FOURMIND AI">
+      <span class="fab-spark">✦</span>
+      <span>FOURMIND AI</span>
+    </button>
+
+    <section id="fourmindDrawer" class="fourmind-drawer hidden" aria-label="FOURMIND AI Assistant">
+      <div class="fourmind-header">
+        <div class="fourmind-title">
+          <div class="ai-badge">✦</div>
+          <div>
+            <b>FOURMIND AI</b>
+            <small>Math & Logic Chat • Take Picture OCR</small>
+          </div>
+        </div>
+        <button id="fourmindClose" class="icon-close" type="button" aria-label="Close FOURMIND AI">✕</button>
+      </div>
+
+      <!-- Live Camera Preview Panel -->
+      <div id="cameraPanel" class="camera-panel hidden">
+        <video id="cameraVideo" autoplay playsinline></video>
+        <div class="camera-controls">
+          <button id="captureSnapBtn" class="btn primary" type="button">📸 Capture & Solve</button>
+          <button id="closeCameraBtn" class="btn secondary" type="button">Cancel</button>
+        </div>
+        <canvas id="cameraCanvas" class="hidden"></canvas>
+      </div>
+
+      <div id="fourmindMessages" class="fourmind-messages">
+        <div class="ai-msg bot">
+          <strong>FOURMIND AI</strong>
+          <div>
+            Hey! 👋 I'm <b>FOURMIND AI</b> — ask me about math & logic, tell me a joke, share how your day's going, or snap/upload a photo of your problem.
+          </div>
+          <div class="ai-quick-chips">
+            <button type="button" class="ai-chip" data-prompt="Tell me a joke">😂 Tell a Joke</button>
+            <button type="button" class="ai-chip" data-prompt="Kapoy na kaayo ko magtuon">😮‍💨 Share / Rant</button>
+            <button type="button" class="ai-chip" data-prompt="Convert 1101 base 2 to decimal">1101₂ → Base 10</button>
+            <button type="button" class="ai-chip" data-prompt="Truth table for (p ∧ q) → r">Truth Table</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="fourmind-tools">
+        <button id="openCameraBtn" type="button" class="tool-pill-btn">📷 Take Picture</button>
+        <label for="aiImageUpload" class="tool-pill-btn">🖼️ Upload Photo</label>
+        <input id="aiImageUpload" type="file" accept="image/*" class="hidden" />
+      </div>
+
+      <form id="fourmindForm" class="fourmind-input-row">
+        <input id="fourmindInput" type="text" placeholder="Message FOURMIND AI — ask, joke, or share anything..." autocomplete="off" />
+        <button type="submit" class="btn primary">Send</button>
+      </form>
+    </section>
+  </div>
+</body>
+</html>
